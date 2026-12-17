@@ -1,3 +1,8 @@
+# AzureAuth 1.3.6
+
+- Update to allow the authorization code flow to handle `form_post` requests. Thanks to Andrew Johnson.
+
+
 # AzureAuth 1.3.5
 
 - Fix to `get_managed_token` to handle host URLs that already have the `/token` endpoint included.
