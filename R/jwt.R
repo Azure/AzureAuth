@@ -15,8 +15,6 @@
 #' @seealso
 #' [jwt.io](https://jwt.io), the main JWT informational site
 #'
-#' [jwt.ms](https://jwt.ms), Microsoft site to decode and explain JWTs
-#'
 #' [JWT Wikipedia entry](https://en.wikipedia.org/wiki/JSON_Web_Token)
 #' @rdname jwt
 #' @export
