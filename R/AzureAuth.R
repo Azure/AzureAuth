@@ -53,10 +53,7 @@ AzureR_dir <- function()
     userdir <- Sys.getenv("R_AZURE_DATA_DIR")
     if(userdir != "")
         return(userdir)
-    dir <- rappdirs::user_data_dir(appname="AzureR", appauthor=NULL, roaming=FALSE)
-    if(.Platform$OS.type == "windows")
-        dir <- normalizePath(dir, mustWork=FALSE)
-    dir
+    rappdirs::user_data_dir(appname="AzureR", appauthor=NULL, roaming=FALSE)
 }
 
 

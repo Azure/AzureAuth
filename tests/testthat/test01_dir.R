@@ -15,8 +15,6 @@ test_that("AzureR_dir constructs a clean path without empty path components",
     default_dir <- AzureR_dir()
     expect_false(grepl("//", default_dir, fixed=TRUE))
     expect_identical(basename(default_dir), "AzureR")
-    if(.Platform$OS.type == "windows")
-        expect_false(grepl("/", default_dir, fixed=TRUE))
 
     tmp_base <- tempfile("az_data_")
     dir.create(tmp_base)
@@ -25,8 +23,6 @@ test_that("AzureR_dir constructs a clean path without empty path components",
     Sys.setenv(R_USER_DATA_DIR=tmp_base)
     custom_dir <- AzureR_dir()
     expect_false(grepl("//", custom_dir, fixed=TRUE))
-    if(.Platform$OS.type == "windows")
-        expect_false(grepl("/", custom_dir, fixed=TRUE))
 
     expect_false(dir.exists(custom_dir))
     expect_true(create_AzureR_dir())
