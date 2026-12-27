@@ -16,7 +16,8 @@ test_that("AzureR_dir constructs a clean path without empty path components",
     expect_false(grepl("//", default_dir, fixed=TRUE))
     expect_identical(basename(default_dir), "AzureR")
 
-    tmp_base <- tempfile("az_data_")
+    # tempdir() itself can contain "//" on macOS
+    tmp_base <- tempfile("az_data_", tmpdir=normalizePath(tempdir()))
     dir.create(tmp_base)
     on.exit(unlink(tmp_base, recursive=TRUE), add=TRUE)
 
