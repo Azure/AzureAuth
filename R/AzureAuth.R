@@ -53,7 +53,7 @@ AzureR_dir <- function()
     userdir <- Sys.getenv("R_AZURE_DATA_DIR")
     if(userdir != "")
         return(userdir)
-    rappdirs::user_data_dir(appname="AzureR", appauthor="", roaming=FALSE)
+    rappdirs::user_data_dir(appname="AzureR", appauthor=NULL, roaming=FALSE)
 }
 
 
